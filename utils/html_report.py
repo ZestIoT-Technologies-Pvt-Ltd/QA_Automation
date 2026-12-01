@@ -55,7 +55,7 @@ def _tc_label(marker) -> str:
 def pytest_addoption(parser):
     group = parser.getgroup("html-report")
     group.addoption("--report-dir", action="store", default="reports", help="Folder for the HTML report")
-    group.addoption("--report-title", action="store", default="Sanity Automation Execution Report")
+    group.addoption("--report-title", action="store", default="Automation Execution Report")
 
 
 def pytest_configure(config):
@@ -354,7 +354,7 @@ class HtmlReportPlugin:
                 project=st_project,
                 env=st_env,
                 airports=station,
-                title=f"{meta['title']} - {station}",
+                title=meta["title"],
                 duration=sum(r.duration for r in subset),
             )
             station_file = os.path.join(out_dir, f"{station}_Report.html")
@@ -467,6 +467,19 @@ def _format_duration(seconds: float) -> str:
 def _clean_test_name(name: str) -> str:
     clean = re.sub(r"\[.*?\]$", "", str(name or "")).strip()
     return clean or str(name or "")
+
+
+def _extract_test_filename(record, fallback: str) -> str:
+    """Return the test script file name (e.g. test_foo.py) from a TestRecord."""
+    explicit = str(getattr(record, "file_name", "") or "").strip()
+    if explicit:
+        return explicit
+    nodeid = str(getattr(record, "nodeid", "") or "").strip()
+    if "::" in nodeid:
+        path_part = nodeid.split("::", 1)[0].strip()
+        if path_part:
+            return Path(path_part.replace("\\", "/")).name or fallback
+    return fallback
 
 
 def _clean_error_message(error: str) -> str:
@@ -670,6 +683,7 @@ def build_html(meta: dict, summary: dict, records) -> str:
     for idx, r in enumerate(records):
         test_id = f"test_{idx}"
         name = _clean_test_name(getattr(r, "name", "Unknown Test"))
+        file_name = _extract_test_filename(r, name)
         st_raw = str(getattr(r, "status", "PASSED")).upper()
         if st_raw in ("FAILED", "ERROR"):
             status = "fail"
@@ -702,12 +716,12 @@ def build_html(meta: dict, summary: dict, records) -> str:
         tags_html = "".join(f"<span class='meta-badge' style='margin-left:4px;'>#{_e(m)}</span>" for m in markers)
 
         # Left Navigator Item
-        nav_item_html = f"""<div class="test-nav-item" data-id="{test_id}" data-status="{status}" data-text="{_e(name)} {_e(scenario_title)}" onclick="selectTest('{test_id}')">
+        nav_item_html = f"""<div class="test-nav-item" data-id="{test_id}" data-status="{status}" data-text="{_e(file_name)} {_e(name)} {_e(scenario_title)}" onclick="selectTest('{test_id}')">
   <div class="test-nav-head">
     <span class="badge {status}">{status_label}</span>
     <span class="test-nav-duration">{r_dur_str}</span>
   </div>
-  <div class="test-nav-title">{_e(name)}</div>
+  <div class="test-nav-title">{_e(file_name)}</div>
   <div class="test-nav-scenario">{_e(scenario_title)}</div>
 </div>"""
         nav_items.append(nav_item_html)
@@ -910,7 +924,7 @@ def build_html(meta: dict, summary: dict, records) -> str:
         detail_pane_html = f"""<div class="test-detail-card" id="{test_id}">
   <div class="detail-header">
     <div class="detail-title-row">
-      <div class="detail-test-name">{_e(name)}</div>
+      <div class="detail-test-name">{_e(file_name)}</div>
       <div class="detail-status-pill {status}">{status_label}</div>
     </div>
     <div class="detail-meta-row">
@@ -949,7 +963,7 @@ def build_html(meta: dict, summary: dict, records) -> str:
         detail_panes.append(detail_pane_html)
 
     doc = (template
-           .replace("{{TITLE}}", _e(meta.get("title", "QA Automation Execution Report")))
+           .replace("{{TITLE}}", _e(meta.get("title", "Automation Execution Report")))
            .replace("{{PROJECT}}", _e(project))
            .replace("{{ENV}}", _e(env))
            .replace("{{BROWSER}}", _e(browser))
