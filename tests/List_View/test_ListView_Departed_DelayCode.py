@@ -1,15 +1,6 @@
 # Author : Gowthami Ankem
 # Created Date : 2026-11-18
 
-"""
-==============  INTRODUCTION ================
-Test Module: test_ListView_Departed_DelayCode
-Description: Test script to validate Delay Codes in Departed Section of Flights List View.
-             Checks departed flight cards for green delay code icons. If green, opens the
-             popup, extracts 'Codes Entered' and 'Total Delay Mins', and verifies the count
-             and minutes match the delay codes table rows below. If not green, leaves the flight.
-"""
-
 import pytest
 import allure
 from pages.List_View.ListView_Departed_DelayCode_Page import ListView_Departed_DelayCode_Page
@@ -19,13 +10,13 @@ logger = get_logger(__name__)
 
 
 @pytest.mark.smoke
-def test_ListView_Departed_DelayCode(page):
+def test_ListView_Departed_DelayCode(logged_in_page):
     """
     ==============  INTRODUCTION ================
     Test Scenario: Validation of Delay Codes in Departed Section.
 
     Steps:
-    1. Authenticate / Login to application (managed as prerequisite via page fixture).
+    1. Authenticate / Login to application (managed as prerequisite via logged_in_page fixture).
     2. Navigate to Flights List View dashboard.
     3. Select Departed Section tab.
     4. Iterate through Departed flight cards:
@@ -39,7 +30,7 @@ def test_ListView_Departed_DelayCode(page):
     """
     logger.info("Starting Departed Section Delay Code Test")
 
-    delay_code_page = ListView_Departed_DelayCode_Page(page)
+    delay_code_page = ListView_Departed_DelayCode_Page(logged_in_page)
 
     with allure.step("Step 1: Navigate to Flights List View Dashboard"):
         delay_code_page.navigate_to_list_view_page()

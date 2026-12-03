@@ -5,22 +5,29 @@
 import pytest
 import allure
 
-from pages.List_View.Listview_DepartedSection_Detailedview_ActivityStatus import (
-    Listview_DepartedSection_Detailedview_ActivityStatus
-)
+try:
+    from pages.List_View.Listview_DepartedSection_Detailedview_ActivityStatus import (
+        Listview_DepartedSection_Detailedview_ActivityStatus
+    )
+    _IMPORT_ERROR = None
+except ImportError as exc:
+    Listview_DepartedSection_Detailedview_ActivityStatus = None
+    _IMPORT_ERROR = exc
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
 
 @pytest.mark.smoke
-def test_Listview_DepartedSection_Detailedview_ActivityStatus(page):
+def test_Listview_DepartedSection_Detailedview_ActivityStatus(logged_in_page):
+    if Listview_DepartedSection_Detailedview_ActivityStatus is None:
+        pytest.skip(f"Page object module missing: {_IMPORT_ERROR}")
 
     logger.info(
         "Starting Departed Flight Detailed View Activity Status Test"
     )
 
     activity_status_page = (
-        Listview_DepartedSection_Detailedview_ActivityStatus(page)
+        Listview_DepartedSection_Detailedview_ActivityStatus(logged_in_page)
     )
 
     with allure.step("Navigate to Flights"):

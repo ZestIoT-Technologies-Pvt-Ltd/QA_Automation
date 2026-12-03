@@ -1,15 +1,6 @@
 # Author : Gowthami Ankem
 # Created Date : 2026-11-20
 
-"""
-==============  INTRODUCTION ================
-Test Module: test_ListView_Departed_AccesstoAIMedia
-Description: Test script to validate AI Captured Media in Departed Section of Flights List View.
-             Inspects departed flights, verifies turnaround progress indicators, expands
-             activity panels (Arrival, Departure, Additional), and verifies that AI-captured media
-             (images/videos) can be opened and displayed in the media player popup.
-"""
-
 import pytest
 import allure
 from pages.List_View.ListView_Departed_AccesstoAIMedia_Page import (
@@ -21,13 +12,13 @@ logger = get_logger(__name__)
 
 
 @pytest.mark.smoke
-def test_ListView_Departed_AccesstoAIMedia(page):
+def test_ListView_Departed_AccesstoAIMedia(logged_in_page):
     """
     ==============  INTRODUCTION ================
     Test Scenario: Validation of AI Captured Media for Departed Flights.
 
     Steps:
-    1. Authenticate / Login to application (managed as prerequisite via page fixture).
+    1. Authenticate / Login to application (managed as prerequisite via logged_in_page fixture).
     2. Navigate to Flights List View dashboard.
     3. Select Departed Section tab.
     4. Iterate through Departed flights:
@@ -43,7 +34,7 @@ def test_ListView_Departed_AccesstoAIMedia(page):
     """
     logger.info("Starting Departed Section Access to AI Media Validation Test")
 
-    ai_media_page = ListView_Departed_AccesstoAIMedia_Page(page)
+    ai_media_page = ListView_Departed_AccesstoAIMedia_Page(logged_in_page)
 
     with allure.step("Step 1: Navigate to Flights List View Dashboard"):
         ai_media_page.navigate_to_list_view_page()

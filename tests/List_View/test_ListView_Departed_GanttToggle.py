@@ -1,17 +1,6 @@
 # Author : Gowthami Ankem
 # Created Date : 2026-11-30
 
-"""
-==============  INTRODUCTION ================
-Test Module: test_ListView_Departed_GanttToggle
-Description: Test script to validate toggling between List View and Gantt View
-             in the Departed tab of Flights List View.
-             - Navigates to Flights List View and selects the Departed tab.
-             - Toggles the Gantt View switch ON, clicks a departed flight card, and verifies
-               the Gantt View UI renders.
-             - Toggles the Gantt View switch OFF and verifies List View cards are restored.
-"""
-
 import pytest
 import allure
 from pages.List_View.ListView_Departed_GanttToggle_Page import (
@@ -23,13 +12,13 @@ logger = get_logger(__name__)
 
 
 @pytest.mark.smoke
-def test_ListView_Departed_GanttToggle(page):
+def test_ListView_Departed_GanttToggle(logged_in_page):
     """
     ==============  INTRODUCTION ================
     Test Scenario: Validation of Gantt View Toggle in Departed Tab.
 
     Steps:
-    1. Authenticate / Login to application (managed via page fixture).
+    1. Authenticate / Login to application (managed via logged_in_page fixture).
     2. Navigate to Flights List View dashboard.
     3. Select Departed tab.
     4. Toggle Gantt View ON, click on a departed flight card, and verify the Gantt UI is displayed.
@@ -37,7 +26,7 @@ def test_ListView_Departed_GanttToggle(page):
     """
     logger.info("Starting Departed Gantt View Toggle Validation Test")
 
-    gantt_page = ListView_Departed_GanttToggle_Page(page)
+    gantt_page = ListView_Departed_GanttToggle_Page(logged_in_page)
 
     with allure.step("Step 1: Navigate to Flights List View Dashboard"):
         gantt_page.navigate_to_list_view_page()

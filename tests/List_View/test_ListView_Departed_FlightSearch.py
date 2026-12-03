@@ -1,16 +1,6 @@
 # Author : Gowthami Ankem
 # Created Date : 2026-11-30
 
-"""
-==============  INTRODUCTION ================
-Test Module: test_ListView_Departed_FlightSearch
-Description: Test script to validate Flight Search in the Departed tab of Flights List View.
-             - Extracts flight numbers from available departed flight cards.
-             - Searches by arrival and departure flight numbers and verifies matching cards.
-             - Searches a non-existent flight query and verifies empty/zero-card state.
-             - Clears search and verifies the departed flights list is restored.
-"""
-
 import pytest
 import allure
 from pages.List_View.ListView_Departed_FlightSearch_Page import (
@@ -22,13 +12,13 @@ logger = get_logger(__name__)
 
 
 @pytest.mark.smoke
-def test_ListView_Departed_FlightSearch(page):
+def test_ListView_Departed_FlightSearch(logged_in_page):
     """
     ==============  INTRODUCTION ================
     Test Scenario: Validation of Flight Search in Departed Tab.
 
     Steps:
-    1. Authenticate / Login to application (managed via page fixture).
+    1. Authenticate / Login to application (managed via logged_in_page fixture).
     2. Navigate to Flights List View dashboard.
     3. Select Departed tab.
     4. Run positive search (valid flight number), negative search (non-existent flight),
@@ -36,7 +26,7 @@ def test_ListView_Departed_FlightSearch(page):
     """
     logger.info("Starting Departed Flight Search Validation Test")
 
-    flight_search_page = ListView_Departed_FlightSearch_Page(page)
+    flight_search_page = ListView_Departed_FlightSearch_Page(logged_in_page)
 
     with allure.step("Step 1: Navigate to Flights List View Dashboard"):
         flight_search_page.navigate_to_list_view_page()

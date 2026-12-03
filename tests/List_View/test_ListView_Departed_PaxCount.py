@@ -1,17 +1,6 @@
 # Author : Gowthami Ankem
 # Created Date : 2026-11-24
 
-"""
-==============  INTRODUCTION ================
-Test Module: test_ListView_Departed_PaxCount
-Description: Test script to validate Passenger (PAX) Count and Segregation Breakdown
-             in the Departed Section of Flights List View.
-             - Reads Arrival and Departure PAX counts from each departed flight card.
-             - Hovers over the PAX column to trigger the segregation popup.
-             - Verifies class segregation (J, Y, Infant) and compares calculated totals
-               with the flight card values.
-"""
-
 import pytest
 import allure
 from pages.List_View.ListView_Departed_PaxCount_Page import (
@@ -23,13 +12,13 @@ logger = get_logger(__name__)
 
 
 @pytest.mark.smoke
-def test_ListView_Departed_PaxCount(page):
+def test_ListView_Departed_PaxCount(logged_in_page):
     """
     ==============  INTRODUCTION ================
     Test Scenario: Validation of Departed Flights PAX Count & Breakdown Popup.
 
     Steps:
-    1. Authenticate / Login to application (managed via page fixture).
+    1. Authenticate / Login to application (managed via logged_in_page fixture).
     2. Navigate to Flights List View dashboard.
     3. Select Departed Section tab.
     4. Iterate through Departed flight cards:
@@ -40,7 +29,7 @@ def test_ListView_Departed_PaxCount(page):
     """
     logger.info("Starting Departed Section PAX Count Validation Test")
 
-    pax_page = ListView_Departed_PaxCount_Page(page)
+    pax_page = ListView_Departed_PaxCount_Page(logged_in_page)
 
     with allure.step("Step 1: Navigate to Flights List View Dashboard"):
         pax_page.navigate_to_list_view_page()

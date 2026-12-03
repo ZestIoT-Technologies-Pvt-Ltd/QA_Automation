@@ -1,15 +1,6 @@
 # Author : Gowthami Ankem
 # Created Date : 2026-11-20
 
-"""
-==============  INTRODUCTION ================
-Test Module: test_ListView_Departed_FlightCard
-Description: Test script to validate Flight Card popup reports in Departed Section of Flights List View.
-             Opens the Flight Card report popup (.rh-form) for departed flights and cross-verifies
-             that critical flight data—including Flight Number, STA, STD, ETA, ETD, Bay, and Gate—
-             matches the flight information displayed on the List View card.
-"""
-
 import pytest
 import allure
 from pages.List_View.ListView_Departed_FlightCard_Page import ListView_Departed_FlightCard_Page
@@ -19,13 +10,13 @@ logger = get_logger(__name__)
 
 
 @pytest.mark.smoke
-def test_ListView_Departed_FlightCard(page):
+def test_ListView_Departed_FlightCard(logged_in_page):
     """
     ==============  INTRODUCTION ================
     Test Scenario: Validation and Cross-Verification of Flight Card Data in Departed Section.
 
     Steps:
-    1. Authenticate / Login to application (managed as prerequisite via page fixture).
+    1. Authenticate / Login to application (managed as prerequisite via logged_in_page fixture).
     2. Navigate to Flights List View dashboard.
     3. Select Departed Section tab.
     4. Iterate through Departed flight cards:
@@ -40,7 +31,7 @@ def test_ListView_Departed_FlightCard(page):
     """
     logger.info("Starting Departed Section Flight Card Validation Test")
 
-    flight_card_page = ListView_Departed_FlightCard_Page(page)
+    flight_card_page = ListView_Departed_FlightCard_Page(logged_in_page)
 
     with allure.step("Step 1: Navigate to Flights List View Dashboard"):
         flight_card_page.navigate_to_list_view_page()
