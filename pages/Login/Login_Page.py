@@ -54,24 +54,9 @@ class LoginPage(BasePage):
         """
         Performs the login authentication as a prerequisite step for test scripts.
 
-        What this function does:
-        Signs the test user into the AviLeap application so that protected features
-        like flight lists and alerts can be accessed.
-
-        How it works in plain English:
-        1. Checks if username and password were provided. If not, it automatically reads
-           them from the configuration file or environment settings.
-        2. Opens the application website in the browser if it is not already opened.
-        3. Checks if the user is already logged in. If yes, it skips re-entering credentials.
-        4. Types the username into the username field.
-        5. Types the password into the password field.
-        6. Clicks the 'Login' button and waits until the application moves past the login screen.
-
-        Inputs:
-            username (str | None): Optional username. Defaults to configured test account.
-            password (str | None): Optional password. Defaults to configured test password.
+        Auto-resolves username and password from page._framework_config,
+        Config.get_config(project, env), or environment variables when omitted.
         """
-        # Step 1: Automatically resolve credentials if not passed explicitly
         if not username or not password:
             cfg = getattr(self.page, "_framework_config", None)
             if cfg:
@@ -95,17 +80,14 @@ class LoginPage(BasePage):
         if not username or not password:
             raise ValueError("Credentials missing for login. Please provide username and password or configure .env.")
 
-        # Step 2: Open the application webpage if the browser is currently blank
         current_url = getattr(self.page, "url", "")
         if not current_url or current_url in ("about:blank", ""):
             self.open_application()
 
-        # Step 3: Check if the application is already logged in
         if "/login" not in self.page.url and self.page.url != "about:blank":
             logger.info("Application is already authenticated/logged in.")
             return
 
-        # Step 4: Enter username, enter password, and click the Login button
         logger.info(f"Submitting login credentials for user: '{username}'")
         self.send_text(self.USERNAME, username)
         self.send_text(self.PASSWORD, password)

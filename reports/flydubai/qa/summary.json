@@ -1,33 +1,45 @@
 {
   "meta": {
-    "title": "Sanity Automation Execution Report",
+    "title": "Automation Execution Report",
     "project": "flydubai",
     "env": "qa",
     "browser": "chromium",
-    "airports": "DXB",
-    "started": "10 Nov 2026 17:32:47",
-    "duration": 62.08269739151001,
-    "ended": "2026-11-10 17:33:49 India Standard Time",
+    "airports": "DXB, BFS, SZG",
+    "started": "03 Dec 2026 12:44:00",
+    "duration": 114.94607472419739,
+    "ended": "2026-12-03 12:45:55 India Standard Time",
     "deselected": 0,
-    "host": "Tilak"
+    "host": "Gowthami_E207"
   },
   "summary": {
-    "total": 1,
-    "passed": 1,
-    "failed": 0,
+    "total": 3,
+    "passed": 2,
+    "failed": 1,
     "skipped": 0,
     "warnings": 0,
-    "errors_logged": 0,
+    "errors_logged": 1,
     "airports": {
       "DXB": {
         "total": 1,
         "passed": 1,
         "failed": 0,
         "skipped": 0
+      },
+      "BFS": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "SZG": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
       }
     },
-    "pass_rate": 100.0,
-    "selected": 1,
+    "pass_rate": 66.7,
+    "selected": 3,
     "deselected": 0
   }
 }
