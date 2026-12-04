@@ -1,16 +1,6 @@
 # Author : Gowthami Ankem
 # Created Date : 2026-11-26
 
-"""
-==============  INTRODUCTION ================
-Test Module: test_ListView_Departed_FlightDetails
-Description: Test script to validate Flight Details,  Timings,
-             and AODB (Airport Operational Database) Updates in the Departed tab of Flights List View.
-             - Validates Flight Details (Flight Numbers, Aircraft Type, Route, Status Badge, Bay, Gate).
-             - Validates  Timings (Arrival schedule, STA, ETA, ONBL, Departure schedule, STD, ETD, OFBL, POBT, TOBT/COBT).
-             - Validates AODB Data (clicks info icon under AODB column, verifies 'AODB UPDATES' dialog records in Arrival & Departure tabs, and safely closes).
-"""
-
 import pytest
 import allure
 from pages.List_View.ListView_Departed_FlightDetails_Page import (
@@ -22,13 +12,13 @@ logger = get_logger(__name__)
 
 
 @pytest.mark.smoke
-def test_ListView_Departed_FlightDetails(page):
+def test_ListView_Departed_FlightDetails(logged_in_page):
     """
     ==============  INTRODUCTION ================
     Test Scenario: Validation of Departed Flight Details, Column Timings, and AODB Data.
 
     Steps:
-    1. Authenticate / Login to application (managed via page fixture).
+    1. Authenticate / Login to application (managed via logged_in_page fixture).
     2. Navigate to Flights List View dashboard.
     3. Select Departed tab.
     4. Iterate through Departed flight cards:
@@ -38,7 +28,7 @@ def test_ListView_Departed_FlightDetails(page):
     """
     logger.info("Starting Departed Flight Details, Column Timings, and AODB Validation Test")
 
-    flight_details_page = ListView_Departed_FlightDetails_Page(page)
+    flight_details_page = ListView_Departed_FlightDetails_Page(logged_in_page)
 
     with allure.step("Step 1: Navigate to Flights List View Dashboard"):
         flight_details_page.navigate_to_list_view_page()
